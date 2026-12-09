@@ -226,7 +226,7 @@ svg .serif{font-family:var(--serif)}
   <section class="slide" data-s="distill">
     <div class="kicker">Open models</div><h2>Workflow distillation</h2>
     <svg id="s9" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">The nine-task benchmark across four versions of the harness; labels give runs solved of runs made. DeepSeek on 6 December ran through OpenRouter.</div>
+    <div class="caption">Example 1: the literature workflows of the previous slide, rebuilt on open models. Example 2: the nine-task benchmark over four versions of the harness, as runs solved of runs made; on 6 December DeepSeek ran through OpenRouter.</div>
   </section>
 
   <!-- 10 -->
@@ -554,8 +554,8 @@ SC.tokens=(()=>{
 /* ---------- 9 · workflow distillation ---------- */
 SC.distill=(()=>{
   const svg=$('#s9');let stop,parts;const XS=[1075,1305,1535,1765],Y=v=>806-v*446;
-  const steps=[['Reference','a frontier model reads 127 papers: 1,833 open questions'],['Benchmark','graded tasks with reference answers'],
-    ['Hardening','harness fixes between series; same open models'],['Fleet','the hardened harness on our own GPUs']];
+  const steps=[['Reference','the workflow, working with a closed frontier model'],['Benchmark','graded tasks with trusted answers'],
+    ['Hardening','open models on the same tasks; harness fixes between series'],['Fleet','the hardened harness on our own GPUs']];
   const xl=[['22–23 Nov','first runs'],['23–24 Nov','before fixes'],['24–25 Nov','after fixes'],['6 Dec','review loop']];
   const series=[
     {n:'Gemini 4 · closed',c:'#8792ad',dash:'3 9',pts:[[13,13],[9,9],[9,9],null],ly:-16},
@@ -565,16 +565,18 @@ SC.distill=(()=>{
   ];
   function build(){svg.innerHTML='';parts={st:[],ln:[],pt:[],rb:[]};
     const lx=132;parts.rail=S('line',{x1:lx,y1:316,x2:lx,y2:316,stroke:C.accent,'stroke-width':2.5},svg);
-    steps.forEach((s,i)=>{const y=316+i*112;const gp=S('g',{opacity:0},svg);S('circle',{cx:lx,cy:y,r:21,fill:C.bg,stroke:C.accent,'stroke-width':2.5},gp);
+    steps.forEach((s,i)=>{const y=316+i*102;const gp=S('g',{opacity:0},svg);S('circle',{cx:lx,cy:y,r:21,fill:C.bg,stroke:C.accent,'stroke-width':2.5},gp);
       S('text',{x:lx,y:y+8,'font-size':22,'text-anchor':'middle',class:'mono',style:'fill:'+C.accent},gp,i+1);
       S('text',{x:lx+48,y:y+4,'font-size':35,class:'serif'},gp,s[0]);S('text',{x:lx+48,y:y+38,'font-size':20,style:'fill:'+C.mute},gp,s[1]);parts.st.push(gp)});
     const pg=S('g',{opacity:0},svg);parts.pg=pg;
-    S('text',{x:110,y:776,'font-size':19,class:'mono',style:'fill:'+C.dim+';letter-spacing:.14em'},pg,'ANSWER LINKS BETWEEN PAPERS · PRECISION');
-    [['Claude',.90,'0.90','#8792ad'],['three open models, majority',.79,'0.78–0.80',C.accent]].forEach((b,i)=>{const y=796+i*42;
+    S('text',{x:110,y:742,'font-size':19,class:'mono',style:'fill:'+C.dim+';letter-spacing:.14em'},pg,'EXAMPLE 1 · LITERATURE WORKFLOW');
+    S('text',{x:110,y:772,'font-size':19,style:'fill:'+C.mute},pg,'links from a question to the paper that answers it: share judged correct');
+    [['closed model (Claude)',.90,'0.90','#8792ad'],['three open models, majority vote',.79,'0.78–0.80',C.accent]].forEach((b,i)=>{const y=796+i*42;
       S('rect',{x:110,y,width:300,height:22,rx:5,fill:'#172038'},pg);parts['b'+i]=S('rect',{x:110,y,width:0,height:22,rx:5,fill:b[3]},pg);parts['f'+i]=b[1];
       S('text',{x:424,y:y+18,'font-size':20,class:'mono'},pg,b[2]);S('text',{x:540,y:y+18,'font-size':19,style:'fill:'+C.mute},pg,b[0])});
     [0,.25,.5,.75,1].forEach(v=>{S('line',{x1:XS[0]-30,y1:Y(v),x2:XS[3]+30,y2:Y(v),stroke:'#18223a','stroke-width':1.5},svg);S('text',{x:XS[0]-250,y:Y(v)+6,'font-size':18,class:'mono','text-anchor':'end',style:'fill:'+C.dim},svg,Math.round(v*100)+'%')});
     S('text',{x:XS[0]-250,y:Y(1)-34,'font-size':18,class:'mono','text-anchor':'end',style:'fill:'+C.dim},svg,'solved');
+    S('text',{x:790,y:274,'font-size':19,class:'mono',style:'fill:'+C.dim+';letter-spacing:.14em'},svg,'EXAMPLE 2 · DATA-ANALYSIS BENCHMARK');
     xl.forEach((l,i)=>{S('text',{x:XS[i],y:848,'font-size':20,class:'mono','text-anchor':'middle',style:'fill:'+C.ink},svg,l[0]);S('text',{x:XS[i],y:874,'font-size':18,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,l[1])});
     series.forEach(s=>{const idx=s.pts.map((p,i)=>p?i:-1).filter(i=>i>=0);const d=idx.map((i,k)=>(k?'L':'M')+XS[i]+','+Y(s.pts[i][0]/s.pts[i][1])).join(' ');
       const p=S('path',{d,fill:'none',stroke:s.c,'stroke-width':s.dash?3:4,'stroke-linecap':'round','stroke-linejoin':'round'},svg);const len=p.getTotalLength();
@@ -588,7 +590,7 @@ SC.distill=(()=>{
         parts.pt.push({c,lb,i,r:s.n==='Kimi K3'&&same?11:7});
         if(s.c===C.accent&&(i===0||i===3)){const r=robotImg(svg,'orange',i?'happy':'sad',i?x-27:x-18,i?y-74:y-58,36);r.setAttribute('opacity',0);parts.rb.push({e:r,i})}})})}
   function frame(t){
-    parts.st.forEach((gp,i)=>gp.setAttribute('opacity',seg(t,.3+i*.6,.9+i*.6)));parts.rail.setAttribute('y2',316+336*ease(seg(t,.5,2.6)));
+    parts.st.forEach((gp,i)=>gp.setAttribute('opacity',seg(t,.3+i*.6,.9+i*.6)));parts.rail.setAttribute('y2',316+306*ease(seg(t,.5,2.6)));
     parts.pg.setAttribute('opacity',seg(t,7.6,8.3));[0,1].forEach(i=>parts['b'+i].setAttribute('width',300*parts['f'+i]*out(seg(t,7.9+i*.3,9+i*.3))));
     const T0=3,PER=1.15;const prog=(t-T0)/PER;
     parts.ln.forEach(l=>{const f=clamp((prog-l.a)/Math.max(1e-6,l.b-l.a));if(l.dash){l.p.style.clipPath=`inset(-20px ${100-(f*100)}% -20px -20px)`;l.p.setAttribute('opacity',prog>=l.a?1:0)}else{l.p.setAttribute('stroke-dasharray',l.len);l.p.setAttribute('stroke-dashoffset',l.len*(1-f))}
