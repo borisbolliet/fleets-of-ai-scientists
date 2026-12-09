@@ -1,0 +1,18 @@
+# Fleets of AI scientists
+
+Fourteen animated slides on agent harnesses, tracing, evals, benchmarks, fleets of agents and open models.
+
+Slides: https://borisbolliet.github.io/fleets-of-ai-scientists/
+
+The deck is one self-contained file, `index.html`: no build step, no external assets. The pixel robots are drawn from
+[CMBAgents/robots](https://github.com/CMBAgents/robots).
+
+| Key | Action |
+|---|---|
+| `→` or space | next slide |
+| `←` | previous slide |
+| `1`–`9`, `0` | slides 1 to 10 |
+| `f` | full screen |
+
+The last slide plays a video when a file named `kg_fleet_parallel.mp4` is placed next to `index.html`. The video is
+not part of this repository.
