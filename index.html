@@ -175,6 +175,14 @@ svg .serif{font-family:var(--serif)}
     <div class="caption">Benchmark: a fixed set of evals, run for every model and every version of the harness. Series of 24–25 November 2026; one square per run.</div>
   </section>
 
+  <!-- denario -->
+  <section class="slide" data-s="denario">
+    <div class="kicker">AI scientist</div><h2>Denario</h2>
+    <div class="readout" id="rD"></div>
+    <svg id="sD" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">Denario: an open-source multi-agent system that goes <b>from a description of the data to a paper</b>. Built on LangGraph and AG2, with CMBAgent for the analysis. arXiv:2510.26887.</div>
+  </section>
+
   <!-- 6 -->
   <section class="slide" data-s="fleet">
     <div class="kicker">Fleets</div><h2>Fleet</h2>
@@ -185,7 +193,7 @@ svg .serif{font-family:var(--serif)}
       <span style="--c:var(--eval)"><i></i>evaluation</span>
     </div>
     <div id="fleet"></div>
-    <div class="caption">Denario, our AI-scientist system, run as a fleet: each worker takes a free project and iterates. <b>The evaluation of one iteration seeds the idea of the next.</b></div>
+    <div class="caption">A Denario fleet: each worker takes a free project and iterates on it. <b>The evaluation of one iteration seeds the idea of the next.</b></div>
   </section>
 
   <!-- 7 -->
@@ -714,6 +722,53 @@ SC.bench=(()=>{
   function frame(t){fg.forEach((gp,i)=>gp.setAttribute('opacity',seg(t,.3+i*.35,.9+i*.35)));const ok=[0,0,0,0];
     cells.forEach(c=>{const o=seg(t,c.t,c.t+.18);c.e.setAttribute('opacity',o);if(o>=1&&c.ok)ok[c.j]++});
     tots.forEach((s,j)=>{s.e.textContent=t>1?ok[j]+'/'+s.n:''})}
+  return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- Denario: one project, stage by stage ---------- */
+SC.denario=(()=>{
+  const svg=$('#sD'),ro=$('#rD');let stop,bx,rb,tl,docs,total,endT,loopT,dot,kg,pub;const Y=420,H=124,W=200,N=3,CX=i=>210+250*i;
+  const st=[['Data',['description written','by a person'],C.dim,'input.md'],['Idea',['two agents: a maker','and a critic'],COL.idea,'idea.md'],
+    ['Methods',['plan of the analysis'],COL.methods,'methods.md'],['Results',['CMBAgent writes','and runs the code'],COL.results,'results.md'],
+    ['Evaluation',['judges the results,','writes the next idea'],COL.eval,'next idea.md'],['Paper',['LaTeX, figures,','citations'],COL.paper,'paper.pdf']];
+  const perch=i=>[CX(i)-24,Y-H/2-46];
+  function small(cy,label){const gp=S('g',{},svg);S('rect',{x:CX(6)-W/2,y:cy-28,width:W,height:56,rx:16,class:'box'},gp);S('text',{x:CX(6),y:cy+8,'font-size':22,'text-anchor':'middle',class:'serif'},gp,label);return gp}
+  function build(){svg.innerHTML='';bx=[];docs=[];
+    const d=S('defs',{},svg),m=S('marker',{id:'ahD',viewBox:'0 0 10 10',refX:8.5,refY:5,markerWidth:8,markerHeight:8,orient:'auto'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:'#6a779b','stroke-width':1.6},m);
+    const ln={stroke:'#3b486b','stroke-width':2.5,'marker-end':'url(#ahD)'};
+    for(let i=0;i<5;i++)S('line',{x1:CX(i)+W/2,y1:Y,x2:CX(i+1)-W/2-6,y2:Y,...ln},svg);
+    [Y-36,Y+36].forEach(y=>S('line',{x1:CX(5)+W/2,y1:Y,x2:CX(6)-W/2-6,y2:y,...ln},svg));
+    S('path',{d:`M${CX(5)},${Y+H/2} v32 q0,14 -14,14 H${CX(2)+14} q-14,0 -14,-14 V${Y+H/2+7}`,fill:'none','stroke-dasharray':'7 8',...ln},svg);
+    S('text',{x:(CX(2)+CX(5))/2,y:Y+H/2+78,'font-size':19,class:'mono','text-anchor':'middle',style:'fill:'+C.dim+';letter-spacing:.14em'},svg,'NEXT ITERATION');
+    dot=S('circle',{r:8,class:'pk',opacity:0},svg);
+    st.forEach((s,i)=>{const x=CX(i)-W/2,gp=S('g',{},svg);S('rect',{x,y:Y-H/2,width:W,height:H,rx:18,class:'box'},gp);
+      S('rect',{x:x+22,y:Y-H/2+17,width:34,height:6,rx:3,fill:s[2]},gp);S('text',{x:x+22,y:Y-6,'font-size':30,class:'serif'},gp,s[0]);
+      s[1].forEach((l,k)=>S('text',{x:x+22,y:Y+22+k*23,'font-size':17,style:'fill:'+C.mute},gp,l));bx.push(gp)});
+    kg=small(Y-36,'Knowledge graph');pub=small(Y+36,'Publication');
+    S('text',{x:110,y:632,'font-size':19,class:'mono',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,'FILES OF THE PROJECT');
+    S('line',{x1:110,y1:646,x2:1810,y2:646,stroke:'#18223a','stroke-width':1.5},svg);
+    tl=[];const dt={};let t=.6,k=0;
+    const dwell=(i,du)=>{tl.push({a:t,b:t+du,at:i,k});dt[i+'_'+k]=t+.3;t+=du},hop=(a,b,du)=>{tl.push({a:t,b:t+du,from:a,to:b,k});t+=du};
+    dwell(0,.9);hop(0,1,.6);dwell(1,1);loopT=t;
+    for(k=0;k<N;k++){hop(k?5:1,2,k?1.2:.6);dwell(2,.8);hop(2,3,.6);dwell(3,1.2);hop(3,4,.6);dwell(4,.8);hop(4,5,.6);dwell(5,1.1)}
+    endT=t;total=t+4;
+    st.forEach((s,i)=>{for(let j=0;j<(i<2?1:N);j++){const x=CX(i)-W/2,y=672+j*62,gp=S('g',{opacity:0},svg);
+      S('rect',{x,y,width:W-18,height:50,rx:10,fill:C.panel,stroke:C.line,'stroke-width':2},gp);S('rect',{x:x+14,y:y+19,width:12,height:12,rx:3,fill:s[2]},gp);
+      S('text',{x:x+36,y:y+31,'font-size':16,class:'mono',style:'fill:#c6cde0'},gp,s[3]);docs.push({e:gp,t:dt[i+'_'+j]})}});
+    rb=robotImg(svg,'blue','neutral',0,0,48)}
+  function frame(t){const tt=t%total;let sg=tl[0];for(const q of tl)if(tt>=q.a)sg=q;let x,y,hot=-1;
+    if(tt<tl[0].a)[x,y]=perch(0);
+    else if(sg.at!=null||tt>=sg.b){const i=sg.at!=null?sg.at:sg.to;[x,y]=perch(i);hot=i}
+    else{const f=ease((tt-sg.a)/(sg.b-sg.a)),A=perch(sg.from),B=perch(sg.to);x=A[0]+(B[0]-A[0])*f;y=A[1]-(sg.from===5?74:26)*Math.sin(Math.PI*f)}
+    rb.setAttribute('x',x);rb.setAttribute('y',y);setMood(rb,tt>=endT-.7?'happy':'neutral');
+    bx.forEach((b,i)=>b.classList.toggle('hot',i===hot));
+    docs.forEach(dc=>dc.e.setAttribute('opacity',seg(tt,dc.t,dc.t+.25)));
+    ro.innerHTML=tt>=loopT?'iteration <b>'+(sg.k+1)+'</b> of '+N:'';
+    let kh=false,dx=0,dy=0,dop=0;const X1=CX(5)+W/2,X2=CX(6)-W/2-8;
+    for(const q of tl){if(q.at!==5)continue;const u=tt-q.a;if(u>=.1&&u<.45){const f=ease((u-.1)/.35);dx=X1+(X2-X1)*f;dy=Y-36*f;dop=1}if(u>=.4&&u<.9)kh=true}
+    const ue=tt-(endT-1.1);if(ue>=.55&&ue<.9){const f=ease((ue-.55)/.35);dx=X1+(X2-X1)*f;dy=Y+36*f;dop=1}
+    dot.setAttribute('cx',dx);dot.setAttribute('cy',dy);dot.setAttribute('opacity',dop);
+    kg.classList.toggle('hot',kh);pub.classList.toggle('hot',ue>=.85)}
   return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
 

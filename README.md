@@ -1,6 +1,6 @@
 # Fleets of AI scientists
 
-Fourteen animated slides on agent harnesses, tracing, evals, benchmarks, fleets of agents and open models.
+Fifteen animated slides on agent harnesses, tracing, evals, benchmarks, the Denario AI scientist, fleets of agents and open models.
 
 Slides: https://borisbolliet.github.io/fleets-of-ai-scientists/
 
