@@ -104,6 +104,11 @@ svg .caps{font-family:var(--caps)}
 #play .b::after{content:"";margin-left:7px;border-left:26px solid var(--accent);border-top:16px solid transparent;border-bottom:16px solid transparent}
 #play span{font:400 24px var(--mono);color:var(--mute)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,201,93,.45)}70%{box-shadow:0 0 0 26px rgba(244,201,93,0)}100%{box-shadow:0 0 0 0 rgba(244,201,93,0)}}
+/* Turing quotation */
+#tq{position:absolute;left:110px;top:262px;width:1190px;font:400 36px/1.47 var(--serif);color:#c6cde0}
+#tq span{opacity:0;transition:opacity 1s ease}
+#tq span.in{opacity:1}
+#tq em{font-style:normal;color:var(--accent)}
 #vid{position:absolute;inset:0;background:#000;display:none;z-index:20}
 #vid.on{display:block}
 #vid video{width:100%;height:100%;object-fit:contain;background:#000}
@@ -130,13 +135,6 @@ svg .caps{font-family:var(--caps)}
     <svg id="sL" viewBox="0 0 1920 1080"></svg>
   </section>
 
-  <!-- 2 -->
-  <section class="slide" data-s="agent">
-    <div class="kicker">Agents</div><h2>One agent</h2>
-    <svg id="s2" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">A small data-analysis task, one parameter fitted to a public dataset, with gemini-3.1-flash-lite: <b>3–10 model calls</b>, 7–26 s, US$0.003–0.022 per run.</div>
-  </section>
-
   <!-- harness -->
   <section class="slide" data-s="harness">
     <div class="kicker">Agents</div><h2>Harness</h2>
@@ -149,7 +147,7 @@ svg .caps{font-family:var(--caps)}
     <div class="kicker">Tracing</div><h2>Trace of a run</h2>
     <div class="readout" id="r3"></div>
     <svg id="s3" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">A multi-agent harness on the same task, recorded with Langfuse: <b>30 model calls, 558 s, US$0.43</b>. Structure and totals from the trace; bar lengths schematic.</div>
+    <div class="caption">A planning-and-control harness on a small data-analysis task, one parameter fitted to a public dataset, recorded with Langfuse: <b>30 model calls, 558 s, US$0.43</b>. Structure and totals from the trace; bar lengths schematic.</div>
   </section>
 
   <!-- 4 -->
@@ -159,18 +157,11 @@ svg .caps{font-family:var(--caps)}
     <div class="caption">Same run. Four engineer calls produce <b>94% of the output tokens</b>, nearly all of it reasoning: billed, but not returned.</div>
   </section>
 
-  <!-- 5 -->
-  <section class="slide" data-s="workflow">
-    <div class="kicker">Many agents</div><h2>Workflow of many agents</h2>
-    <svg id="s5" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">CMBAgent, our research harness, built on LangGraph: planning, control, and a self-debugging loop around code execution. <b>One context per role.</b></div>
-  </section>
-
   <!-- evals -->
   <section class="slide" data-s="evals">
     <div class="kicker">Evaluation</div><h2>Evals</h2>
     <svg id="sE" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">Eval: a task, a reference and a grader, run several times. The single agent shown earlier <b>passes 8 of 10 runs</b>; the two failures gave no final answer or reached the call limit.</div>
+    <div class="caption">Eval: a task, a reference and a grader, run several times. A single agent on the same small task <b>passes 8 of 10 runs</b>; the two failures gave no final answer or reached the call limit.</div>
   </section>
 
   <!-- benchmark -->
@@ -219,6 +210,20 @@ svg .caps{font-family:var(--caps)}
     <div class="caption" style="left:640px">Knowledge graph written by a fleet of AI scientists: <b>5,871 nodes between 17 May and 26 June 2026</b>. Credit: F. Villaescusa-Navarro.</div>
   </section>
 
+  <!-- open models: usage and capability -->
+  <section class="slide" data-s="open">
+    <div class="kicker">Open models</div><h2>Open and closed models</h2>
+    <svg id="sO" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">Left: tokens routed by OpenRouter, weeks of 1 December 2025 to 30 November 2026, stealth models excluded; one router, not the whole market. Right: Artificial Analysis Intelligence Index v5, read on 9 December 2026.</div>
+  </section>
+
+  <!-- serving -->
+  <section class="slide" data-s="serve">
+    <div class="kicker">Open models</div><h2>Serving an open model</h2>
+    <svg id="sS" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">Our own measurements with DeepSeek V4.1 Flash and Qwen3.8 Flash Next on llama.cpp, November 2026.</div>
+  </section>
+
   <!-- 8 -->
   <section class="slide" data-s="tokens">
     <div class="kicker">Open models</div><h2>Token volume</h2>
@@ -245,6 +250,32 @@ svg .caps{font-family:var(--caps)}
     <div class="vl" style="left:700px"><b>Fleet</b><span>projects · iterations · documents</span></div>
     <div class="vl" style="left:1290px"><b>Parallel Science</b><span>parallelscience.org</span></div>
     <div id="play"><div class="b"></div><span>3 min 27 s</span></div>
+  </section>
+
+  <!-- outlook -->
+  <section class="slide" data-s="devices">
+    <div class="kicker">Outlook</div><h2>Superintelligence on personal devices</h2>
+    <svg id="sV" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">Artificial Analysis Intelligence Index v5, read on 9 December 2026, for the best open model that each kind of hardware can hold; scores are for full-precision weights. <b>Open weights are what lets the capability move down.</b></div>
+  </section>
+
+  <section class="slide" data-s="turing">
+    <div class="kicker">Outlook</div><h2>Turing, 1951</h2>
+    <div id="tq"><span>Let us now assume, for the sake of argument, that these machines are a genuine possibility, and look at the consequences of constructing them. […] </span><span>There would be great opposition from the intellectuals who were afraid of being put out of a job. It is probable though that the intellectuals would be mistaken about this. </span><span>There would be <em>plenty to do, trying to understand what the machines were trying to say</em>, i.e. in trying to keep one’s intelligence up to the standard set by the machines, for it seems probable that once the machine thinking method had started, it would not take long to <em>outstrip our feeble powers</em>. </span><span>There would be no question of the machines dying, and they would be able to <em>converse with each other to sharpen their wits</em>. </span><span>At some stage therefore we should have to expect the machines to take control, in the way that is mentioned in Samuel Butler’s ‘Erewhon’.</span></div>
+    <svg id="sT" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">A. M. Turing, “Intelligent Machinery, A Heretical Theory”, lecture, about 1951.</div>
+  </section>
+
+  <section class="slide" data-s="kitano">
+    <div class="kicker">Outlook</div><h2>Science driven by AI</h2>
+    <svg id="sK" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">Adapted from H. Kitano, Nobel Turing Challenge: creating the engine for scientific discovery, npj Syst. Biol. Appl. 7, 29 (2021). See also Jimenez, Bolliet, Villaescusa-Navarro et al., AI Scientists as Engines of Discovery, NeurIPS 2026 workshop.</div>
+  </section>
+
+  <section class="slide" data-s="choose">
+    <div class="kicker">Outlook</div><h2>Choice of problems</h2>
+    <svg id="sW" viewBox="0 0 1920 1080"></svg>
+    <div class="caption">J. Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation (1976).</div>
   </section>
 
   <div id="dots"></div>
@@ -316,49 +347,6 @@ SC.title=(()=>{
     A.forEach((a,i)=>{const sz=32,by=Math.round(Math.sin(T*3+i)*2);g.fillStyle='rgba(10,15,28,.78)';g.beginPath();g.arc(a.x,a.y+by,22,0,6.283);g.fill();
       g.drawImage(ROBO[RC[i%4]][a.k&&a.k%5===0?'happy':'neutral'],Math.round(a.x-sz/2),Math.round(a.y-sz/2)+by,sz,sz)})}
   return{start(){init();draw();stop=raf((t,dt)=>{step(dt);draw()})},stop(){stop&&stop()}};
-})();
-
-/* ---------- 2 · one agent ---------- */
-SC.agent=(()=>{
-  const svg=$('#s2');const cx=590,cy=590,rad=205,ty=cy-rad;let stop,pk,num,ctxG,st=[],ev,ei,yc,R;
-  const ang=[-Math.PI/2,Math.PI/6,5*Math.PI/6],names=['Model','Tool call','Result'];
-  const P=a=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
-  const T0=.9,L=2.1,NC=7;
-  function build(){svg.innerHTML='';st=[];
-    const d=S('defs',{},svg);const m=S('marker',{id:'ah2',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:9,markerHeight:9,orient:'auto'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:C.dim,'stroke-width':1.6},m);
-    S('circle',{cx,cy,r:rad,fill:'none',stroke:'#2e3b5c','stroke-width':3,'stroke-dasharray':'2 13','stroke-linecap':'round'},svg);
-    [-Math.PI/6,Math.PI/2,7*Math.PI/6].forEach(a=>{const[x,y]=P(a);S('path',{d:'M-9,-8 L7,0 L-9,8',fill:'none',stroke:C.dim,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${x},${y}) rotate(${a*180/Math.PI+90})`},svg)});
-    S('line',{x1:130,y1:ty,x2:cx-122,y2:ty,stroke:C.dim,'stroke-width':2.5,'marker-end':'url(#ah2)'},svg);
-    S('text',{x:130,y:ty-20,'font-size':25,class:'mono',style:'fill:'+C.mute},svg,'Task');
-    S('line',{x1:cx+118,y1:ty,x2:1050,y2:ty,stroke:C.dim,'stroke-width':2.5,'marker-end':'url(#ah2)'},svg);
-    S('text',{x:1050,y:ty-20,'font-size':25,class:'mono','text-anchor':'end',style:'fill:'+C.mute},svg,'Answer');
-    pk=S('circle',{r:13,class:'pk'},svg);
-    ang.forEach((a,i)=>{const[x,y]=P(a);const gp=S('g',{},svg);S('rect',{x:x-110,y:y-42,width:220,height:84,rx:18,class:'box'},gp);S('text',{x,y:y+11,'font-size':31,'text-anchor':'middle',class:'serif'},gp,names[i]);st.push({g:gp,x,y})});
-    build.rb=robotImg(svg,'blue','neutral',cx-44,cy-152,88);
-    num=S('text',{x:cx,y:cy+16,'font-size':84,'text-anchor':'middle',class:'serif'},svg,'0');
-    S('text',{x:cx,y:cy+46,'font-size':22,'text-anchor':'middle',class:'caps',style:'fill:'+C.mute+';letter-spacing:.14em'},svg,'MODEL CALLS');
-    S('text',{x:1270,y:282,'font-size':23,class:'caps',style:'fill:'+C.mute+';letter-spacing:.14em'},svg,'CONTEXT');
-    S('rect',{x:1270,y:300,width:440,height:548,rx:14,fill:'none',stroke:C.line,'stroke-width':2},svg);
-    ctxG=S('g',{},svg);
-    [['model output',C.accent],['tool call',C.teal],['tool result',COL.paper]].forEach((l,i)=>{const x=[1270,1452,1594][i];S('rect',{x,y:872,width:14,height:14,rx:3,fill:l[1]},svg);S('text',{x:x+22,y:885,'font-size':18,class:'mono',style:'fill:'+C.mute},svg,l[0])});
-  }
-  function reset(){ctxG.innerHTML='';yc=312;ei=0;R=rng(3);num.textContent='0';
-    ev=[{t:0,k:'task'}];
-    for(let k=0;k<NC;k++){ev.push({t:T0+k*L,k:'reply',n:k+1});if(k<NC-1){ev.push({t:T0+k*L+L/3,k:'call'});ev.push({t:T0+k*L+2*L/3,k:'result'})}}
-    ev.sort((a,b)=>a.t-b.t)}
-  function block(k){const h=k==='task'?26:k==='reply'?14:k==='call'?12:30+R()*20;const col=k==='task'?C.dim:k==='reply'?C.accent:k==='call'?C.teal:COL.paper;
-    const r=S('rect',{x:1284,y:yc,width:k==='result'?412:k==='task'?300:k==='reply'?250:190,height:h,rx:4,fill:col,class:'blk'},ctxG);yc+=h+5;requestAnimationFrame(()=>r.classList.add('in'))}
-  function frame(t){const end=T0+(NC-1)*L;const tot=end+4.6;const tt=t%tot;if(tt<frame.last)reset();frame.last=tt;
-    while(ei<ev.length&&ev[ei].t<=tt){const e=ev[ei++];block(e.k);if(e.k==='reply')num.textContent=e.n}
-    let x,y;
-    if(tt<T0){const u=ease(tt/T0);x=130+(cx-130)*u;y=ty}
-    else if(tt<end){const u=tt-T0,lap=Math.floor(u/L),f=(u-lap*L)/L,th=Math.min(2,Math.floor(f*3)),ff=f*3-th;[x,y]=P(ang[0]+(th+ease(ff))*2*Math.PI/3)}
-    else{const v=tt-end;const u=ease(seg(v,.5,1.5));x=cx+(1050-cx)*u;y=ty;pk.setAttribute('opacity',1-seg(v,2.6,3.2))}
-    if(tt<end)pk.setAttribute('opacity',1);
-    setMood(build.rb,tt>=end+1.2?'happy':'neutral');
-    pk.setAttribute('cx',x);pk.setAttribute('cy',y);
-    st.forEach(s=>s.g.classList.toggle('hot',Math.hypot(s.x-x,s.y-y)<70))}
-  return{start(){build();reset();frame.last=0;frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
 
 /* ---------- 3 · trace waterfall ---------- */
@@ -436,41 +424,6 @@ SC.usage=(()=>{
       e.n.textContent=b.fmt(b.tot*p);e.la.setAttribute('opacity',seg(t,1.2+i*2,1.8+i*2));e.lb.setAttribute('opacity',seg(t,1.5+i*2,2.1+i*2))});
     els.f[0].setAttribute('opacity',.07*seg(t,1.8,2.5));els.f[1].setAttribute('opacity',.07*seg(t,3.8,4.5))}
   return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
-})();
-
-/* ---------- 5 · workflow ---------- */
-SC.workflow=(()=>{
-  const svg=$('#s5');let stop,ND,ED,pk,tl,total;
-  const nodes={planner:[330,440,'Planner'],planrev:[330,700,'Plan reviewer'],control:[770,570,'Controller'],engineer:[1200,440,'Engineer'],
-    executor:[1610,440,'Code executor'],researcher:[1200,700,'Researcher'],reviewer:[1610,700,'Step reviewer'],report:[770,318,'Report']};
-  const edges={pp:'M296,486 L296,654',rp:'M364,654 L364,486',rc:'M454,690 C570,690 560,584 646,576',ce:'M894,552 C990,552 980,440 1076,440',
-    ex:'M1324,422 L1486,422',xe:'M1486,458 L1324,458',xr:'M1610,486 L1610,654',cr:'M894,588 C990,588 980,700 1076,700',rr:'M1324,700 L1486,700',
-    vc:'M1610,746 C1610,905 770,925 770,616',co:'M770,524 L770,364'};
-  const ROLE={planner:'blue',planrev:'red',control:'green',engineer:'orange',researcher:'blue',reviewer:'red'};
-  const script=['planner','pp','planrev','rp','planner','pp','planrev','rc','control','ce','engineer','ex','executor!','xe','engineer','ex','executor+','xr','reviewer','vc','control','cr','researcher','rr','reviewer','vc','control','co','report'];
-  function build(){svg.innerHTML='';ND={};ED={};
-    const d=S('defs',{},svg);const m=S('marker',{id:'ah5',viewBox:'0 0 10 10',refX:8.5,refY:5,markerWidth:8,markerHeight:8,orient:'auto'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:'#6a779b','stroke-width':1.6},m);
-    [[180,344,300,436,'planning'],[1056,344,698,174,'self-debugging']].forEach(f=>{S('rect',{x:f[0],y:f[1],width:f[2],height:f[3],rx:22,fill:'none',stroke:'#2a3654','stroke-width':2,'stroke-dasharray':'7 9'},svg);
-      S('text',{x:f[0]+6,y:f[1]-14,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.14em;text-transform:uppercase'},svg,f[4])});
-    for(const k in edges){ED[k]=S('path',{d:edges[k],fill:'none',stroke:'#3b486b','stroke-width':2.5,'marker-end':'url(#ah5)'},svg)}
-    for(const k in nodes){const[x,y,n]=nodes[k];const gp=S('g',{},svg);S('rect',{x:x-120,y:y-44,width:240,height:88,rx:18,class:'box'},gp);
-      S('text',{x,y:y+4,'font-size':29,'text-anchor':'middle',class:'serif'},gp,n);
-      S('rect',{x:x-96,y:y+22,width:192,height:5,rx:2.5,fill:'#1d2843'},gp);const mt=S('rect',{x:x-96,y:y+22,width:0,height:5,rx:2.5,fill:COL.paper},gp);
-      const mk=S('text',{x:x+134,y:y-22,'font-size':30,'font-weight':600},gp,'');
-      ND[k]={g:gp,x,y,mt,mk,v:0,rb:ROLE[k]?robotImg(gp,ROLE[k],'neutral',x+58,y-80,48):null}}
-    pk=S('circle',{r:12,class:'pk'},svg);
-    tl=[];let t=.5;script.forEach(s=>{const key=s.replace(/[!+]/,'');if(nodes[key]){tl.push({a:t,b:t+.75,node:key,flag:s.slice(-1)});t+=.75}else{const len=ED[s].getTotalLength();const du=.55+len/900;tl.push({a:t,b:t+du,edge:s,len});t+=du}});
-    total=t+3}
-  function reset(){for(const k in ND){ND[k].v=0;ND[k].mt.setAttribute('width',0);ND[k].mk.textContent='';ND[k].g.classList.remove('hot')}tl.forEach(s=>s.done=false)}
-  function frame(t){const tt=t%total;if(tt<frame.last)reset();frame.last=tt;let hot=null,vis=0;
-    for(const s of tl){if(tt<s.a)break;
-      if(s.node){const n=ND[s.node];if(!s.done){s.done=true;n.v++;n.mt.setAttribute('width',Math.min(192,n.v*64));
-          if(s.flag==='!'){n.mk.textContent='✗';n.mk.style.fill=C.fail}else if(s.flag==='+'){n.mk.textContent='✓';n.mk.style.fill=C.teal}}
-        if(tt<s.b||s===tl[tl.length-1]){hot=s.node;pk.setAttribute('cx',n.x);pk.setAttribute('cy',n.y-44);vis=tt<s.b?1:1-seg(tt,s.b+1.2,s.b+2)}}
-      else if(tt<s.b){const p=ED[s.edge].getPointAtLength(ease((tt-s.a)/(s.b-s.a))*s.len);pk.setAttribute('cx',p.x);pk.setAttribute('cy',p.y);vis=1}}
-    pk.setAttribute('opacity',vis);
-    for(const k in ND){ND[k].g.classList.toggle('hot',k===hot);if(ND[k].rb)setMood(ND[k].rb,k!==hot?'neutral':k==='engineer'&&ND[k].v>1?'sad':'happy')}}
-  return{start(){build();reset();frame.last=0;frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
 
 /* ---------- fleet simulation (6 and 10) ---------- */
@@ -779,23 +732,253 @@ SC.denario=(()=>{
   return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
 
+/* ---------- open and closed models: usage on OpenRouter, Artificial Analysis index ---------- */
+SC.open=(()=>{
+  const svg=$('#sO');let stop,bars,ix,an,gap;
+  /* share of tokens going to open-weight models, weeks of 1 Dec 2025 to 30 Nov 2026, read from the chart on openrouter.ai/rankings */
+  const SH=[27.0,33.7,35.5,40.7,41.6,37.3,34.0,37.5,37.9,45.6,54.4,56.1,50.5,49.6,50.4,43.4,39.0,30.9,41.9,41.3,46.6,56.0,57.2,56.9,57.9,59.0,65.3,67.2,68.4,68.1,68.4,72.4,75.4,75.4,73.5,71.0,68.8,72.2,72.0,70.0,67.1,73.1,70.3,69.4,73.2,73.0,73.6,72.6,76.2,75.5,82.4,78.5,75.8];
+  /* Artificial Analysis Intelligence Index v5, read on 9 Dec 2026 */
+  const IX=[['Claude Opus 5.5',58,0],['GPT-6 Astra',57,0],['GPT-6.1 Sol',55,0],['Gemini 4 Argon',50,0],['Kimi K3.1 Pro',47,1],['Amazon Ergo',38,1],['Tencent Hy4',35,1],['Ling 3.2 Flash',33,1],['DeepSeek V4.1 Flash',32,1],['Qwen4 35B',25,1]];
+  const X0=196,PIT=13.3,BW=10,Y0=750,HH=400,CL='#2c3857',GREY='#8792ad',BX=1270,BS=380/60;
+  const RY=i=>352+i*39+(i>3?32:0),gx=v=>BX+v*BS;
+  function head(x,x2,t){S('text',{x,y:290,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,t);S('line',{x1:x,y1:304,x2,y2:304,stroke:'#18223a','stroke-width':1.5},svg)}
+  function build(){svg.innerHTML='';
+    const d=S('defs',{},svg);const m=S('marker',{id:'ahO',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:8,markerHeight:8,orient:'auto-start-reverse'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:C.ink,'stroke-width':1.6},m);
+    head(110,910,'SHARE OF TOKENS ON OPENROUTER · BY WEEK');head(1010,1810,'ARTIFICIAL ANALYSIS INTELLIGENCE INDEX · V5');
+    [0,50,100].forEach(p=>S('text',{x:X0-16,y:Y0-HH*p/100+6,'font-size':18,class:'mono','text-anchor':'end',style:'fill:'+C.dim},svg,p+'%'));
+    bars=SH.map((s,i)=>{const x=X0+i*PIT;S('rect',{x,y:Y0-HH,width:BW,height:HH,fill:CL},svg);return S('rect',{x,y:Y0,width:BW,height:0,fill:C.accent},svg)});
+    S('line',{x1:X0,y1:Y0-HH/2,x2:X0+52*PIT+BW,y2:Y0-HH/2,stroke:'rgba(10,15,28,.6)','stroke-width':2,'stroke-dasharray':'3 7'},svg);
+    [[0,'Dec 2025','start'],[13,'Mar','middle'],[26,'Jun','middle'],[39,'Sep','middle'],[52,'Nov 2026','end']].forEach(([i,t,a])=>S('text',{x:X0+i*PIT+(a==='start'?0:a==='end'?BW:BW/2),y:Y0+30,'font-size':18,class:'mono','text-anchor':a,style:'fill:'+C.dim},svg,t));
+    an=S('g',{opacity:0},svg);
+    S('text',{x:X0-2,y:Y0-HH*.47,'font-size':27,style:'font-weight:500'},an,'27%');
+    S('line',{x1:X0+BW/2,y1:Y0-HH*.455,x2:X0+BW/2,y2:Y0-HH*.27-4,stroke:C.ink,'stroke-width':1.5},an);
+    S('text',{x:X0+53*PIT+6,y:Y0-HH*.758+9,'font-size':27,style:'font-weight:500;fill:'+C.accent},an,'76%');
+    const lg=(x,c,t)=>{S('rect',{x,y:Y0+60,width:14,height:14,rx:3,fill:c,stroke:c===CL?'#44527a':'none'},svg);S('text',{x:x+24,y:Y0+73,'font-size':19,class:'mono',style:'fill:'+C.mute},svg,t)};
+    lg(X0,C.accent,'open weights');lg(X0+190,CL,'closed');
+    const note=(y,parts)=>{const t=S('text',{x:110,y,'font-size':22,style:'fill:'+C.mute},svg);parts.forEach((p,k)=>S('tspan',{style:'fill:'+(k%2?C.ink:C.mute)},t,p))};
+    note(Y0+112,['Spend: ','about three quarters',' still goes to closed models']);
+    note(Y0+146,['Price per million tokens, in / out: open ','$0.28 / $1.62',', closed ','$1.27 / $6.36']);
+    ix=IX.map(([n,v,o],i)=>{const y=RY(i);S('text',{x:1010,y:y+8,'font-size':23,style:'fill:'+(o?C.ink:'#c6cde0')},svg,n);
+      const r=S('rect',{x:BX,y:y-12,width:0,height:24,rx:3,fill:o?C.accent:GREY},svg);
+      const t=S('text',{x:BX,y:y+7,'font-size':20,class:'mono','text-anchor':'end',style:'fill:#0a0f1c;font-weight:600',opacity:0},svg,v);return{r,t,v}});
+    S('text',{x:1810,y:RY(0)+7,'font-size':19,class:'caps','text-anchor':'end',style:'fill:'+GREY+';letter-spacing:.14em'},svg,'CLOSED');
+    S('text',{x:1810,y:RY(4)+7,'font-size':19,class:'caps','text-anchor':'end',style:'fill:'+C.accent+';letter-spacing:.14em'},svg,'OPEN WEIGHTS');
+    gap=S('g',{opacity:0},svg);const yG=(RY(3)+RY(4))/2;
+    S('line',{x1:gx(58),y1:RY(0)+16,x2:gx(58),y2:yG+9,stroke:C.dim,'stroke-width':1.5,'stroke-dasharray':'4 5'},gap);
+    S('line',{x1:gx(47),y1:yG-9,x2:gx(47),y2:RY(4)-16,stroke:C.dim,'stroke-width':1.5,'stroke-dasharray':'4 5'},gap);
+    S('line',{x1:gx(47)+3,y1:yG,x2:gx(58)-3,y2:yG,stroke:C.ink,'stroke-width':1.6,'marker-start':'url(#ahO)','marker-end':'url(#ahO)'},gap);
+    S('text',{x:gx(58)+14,y:yG+7,'font-size':21,style:'fill:'+C.ink},gap,'11 points');
+    S('text',{x:gx(32)+14,y:RY(8)+6,'font-size':18,class:'mono',style:'fill:'+C.mute},gap,'most used on OpenRouter')}
+  function frame(t){bars.forEach((b,i)=>{const h=HH*SH[i]/100*out(seg(t,.5+i*.045,1.1+i*.045));b.setAttribute('y',Y0-h);b.setAttribute('height',h)});
+    an.setAttribute('opacity',seg(t,3.5,4.1));
+    ix.forEach((q,i)=>{const p=out(seg(t,1.2+i*.2,1.9+i*.2));q.r.setAttribute('width',q.v*BS*p);q.t.setAttribute('x',BX+q.v*BS*p-9);q.t.setAttribute('opacity',p>.5?1:0)});
+    gap.setAttribute('opacity',seg(t,4.2,4.8))}
+  return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- serving an open model: our own measurements, November 2026 ---------- */
+SC.serve=(()=>{
+  const svg=$('#sS');let stop,bx,pk,ln,sum;
+  const ST=[['Weights','a download of 100–200 GB','after quantisation'],['GPUs','one or two GPUs of 96 GB','about 20 min to load the weights'],['Inference server','llama.cpp or vLLM','slots, batching, chat template'],['Endpoint','the same API as a closed model','the harness changes one URL']];
+  const CK=[['Context per slot','the window of the server ÷ its parallel slots'],['Tool calls','the format comes from the chat template of the model'],['Thinking budget','a cap on reasoning tokens for each request'],['Weights in memory','13–25 tokens/s from network storage, 90–99 from memory']];
+  const W=330,H=92,Y=286,X=i=>110+i*456.67,LX=330,LE=890,V=250,LY=i=>619+i*58;
+  function head(x,x2,t){S('text',{x,y:540,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,t);S('line',{x1:x,y1:554,x2,y2:554,stroke:'#18223a','stroke-width':1.5},svg)}
+  function build(){svg.innerHTML='';
+    const d=S('defs',{},svg);const m=S('marker',{id:'ahS',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:9,markerHeight:9,orient:'auto'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:C.dim,'stroke-width':1.6},m);
+    bx=ST.map(([a,b,c],i)=>{const g=S('g',{},svg);S('rect',{x:X(i),y:Y,width:W,height:H,rx:14,class:'box'},g);
+      S('text',{x:X(i)+W/2,y:Y+H/2+11,'font-size':35,class:'serif','text-anchor':'middle'},g,a);
+      S('text',{x:X(i)+W/2,y:Y+H+40,'font-size':23,'text-anchor':'middle',style:'fill:#c6cde0'},svg,b);
+      S('text',{x:X(i)+W/2,y:Y+H+70,'font-size':19,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,c);
+      if(i<3)S('line',{x1:X(i)+W+18,y1:Y+H/2,x2:X(i+1)-18,y2:Y+H/2,stroke:C.dim,'stroke-width':2.5,'marker-end':'url(#ahS)'},svg);return g});
+    pk=S('circle',{r:9,cy:Y,class:'pk',opacity:0},svg);
+    head(110,1150,'ONE SERVER, SHARED BETWEEN AGENTS');head(1250,1810,'CHECKS BEFORE A FLEET');
+    S('rect',{x:110,y:590,width:180,height:232,rx:14,class:'box'},svg);
+    S('text',{x:200,y:702,'font-size':33,class:'serif','text-anchor':'middle'},svg,'Server');
+    S('text',{x:200,y:734,'font-size':19,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,'2 GPUs');
+    ln=[0,1,2,3].map(i=>{const y=LY(i);S('line',{x1:290,y1:y,x2:LE+10,y2:y,stroke:'#18223a','stroke-width':2},svg);
+      const sq=Array.from({length:22},()=>S('rect',{y:y-7,width:14,height:14,rx:3,fill:C.accent,opacity:0},svg));
+      const rb=robotImg(svg,RC[i],'neutral',LE+22,y-22,44);
+      const rd=S('text',{x:LE+82,y:y+7,'font-size':21,class:'mono',style:'fill:'+C.ink},svg,'');return{sq,rb,rd}});
+    sum=S('text',{x:110,y:872,'font-size':25,style:'fill:'+C.accent,opacity:0},svg,'100–125 tokens/s in total, for one agent or for four');
+    CK.forEach(([a,b],i)=>{const y=612+i*74;S('text',{x:1250,y,'font-size':31,class:'serif'},svg,a);S('text',{x:1250,y:y+31,'font-size':20,style:'fill:'+C.mute},svg,b)})}
+  function frame(t){
+    const p=seg(t,.6,3),xi=p*3,hot=t<.6?-1:Math.min(3,Math.round(xi));
+    pk.setAttribute('cx',X(0)+W/2+(X(3)-X(0))*ease(p));pk.setAttribute('opacity',t>.6&&t<3.1?1:0);
+    bx.forEach((g,i)=>g.classList.toggle('hot',i===hot));
+    const u=t-3.4,cyc=u<0?-1:u%12,four=cyc>=5.4;
+    ln.forEach((l,i)=>{const on=cyc>=0&&(four||i===0),sp=four?112:28,K=Math.ceil((LE-LX+20)/sp);
+      l.sq.forEach((q,k)=>{if(!on||k>=K){q.setAttribute('opacity',0);return}
+        const x=LX+((u*V+k*sp+i*37)%(K*sp));q.setAttribute('x',x);q.setAttribute('opacity',x<LE-8?clamp((x-LX)/30)*clamp((LE-8-x)/30):0)});
+      l.rb.setAttribute('opacity',on?1:.16);setMood(l.rb,on?'happy':'neutral');
+      l.rd.textContent=on?(four?'25–30 tokens/s':'95–125 tokens/s'):''});
+    sum.setAttribute('opacity',seg(u,6.6,7.4))}
+  return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- outlook: the best open model by the hardware it needs ---------- */
+SC.devices=(()=>{
+  const svg=$('#sV');let stop,cols,fr;
+  const T=[{x:330,n:'Data centre',m:'Kimi K3.1 Pro',p:'2.8T parameters · 104B active',v:47},{x:760,n:'Workstation',m:'DeepSeek V4.1 Flash',p:'552B parameters · 16B active',v:32},
+    {x:1190,n:'Laptop',m:'Qwen4 35B',p:'35B parameters · 3B active',v:25},{x:1620,n:'Phone',m:'Nanbeige4.3-3B',p:'3B parameters',v:15}];
+  const Y0=690,PX=5.4,BW=150,FR=58,GREY='#8792ad',PS={fill:C.panel,stroke:'#909ab3','stroke-width':2.5};
+  function pic(i,cx,y,g){
+    if(i===0){[-62,-19,24].forEach((dx,k)=>{S('rect',{x:cx+dx,y,width:38,height:72,rx:4,...PS},g);[14,28,42,56].forEach(dy=>S('line',{x1:cx+dx+8,y1:y+dy,x2:cx+dx+30,y2:y+dy,stroke:k===1?C.accent:'#5a6580','stroke-width':3,'stroke-linecap':'round'},g))})}
+    else if(i===1){S('rect',{x:cx-66,y,width:36,height:72,rx:4,...PS},g);S('circle',{cx:cx-48,cy:y+14,r:4,fill:C.accent},g);
+      S('rect',{x:cx-16,y:y+2,width:84,height:54,rx:4,...PS},g);S('line',{x1:cx+26,y1:y+56,x2:cx+26,y2:y+70,stroke:'#909ab3','stroke-width':2.5},g);S('line',{x1:cx+8,y1:y+71,x2:cx+44,y2:y+71,stroke:'#909ab3','stroke-width':2.5,'stroke-linecap':'round'},g);robotImg(g,'orange','happy',cx+10,y+13,32)}
+    else if(i===2){S('rect',{x:cx-46,y:y+4,width:92,height:58,rx:5,...PS},g);S('line',{x1:cx-64,y1:y+68,x2:cx+64,y2:y+68,stroke:'#909ab3','stroke-width':5,'stroke-linecap':'round'},g);robotImg(g,'green','happy',cx-16,y+17,32)}
+    else{S('rect',{x:cx-22,y,width:44,height:72,rx:8,...PS},g);robotImg(g,'red','happy',cx-14,y+20,28)}}
+  function build(){svg.innerHTML='';
+    S('text',{x:110,y:290,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,'INTELLIGENCE INDEX OF THE BEST OPEN MODEL, BY HARDWARE');
+    S('line',{x1:110,y1:Y0,x2:1810,y2:Y0,stroke:C.line,'stroke-width':2},svg);
+    fr=S('g',{opacity:0},svg);const yf=Y0-FR*PX;
+    S('line',{x1:110,y1:yf,x2:1810,y2:yf,stroke:GREY,'stroke-width':2,'stroke-dasharray':'10 9'},fr);
+    S('text',{x:1810,y:yf-14,'font-size':20,class:'caps','text-anchor':'end',style:'fill:'+GREY+';letter-spacing:.14em'},fr,'BEST CLOSED MODEL · 58');
+    cols=T.map((d,i)=>{const x=d.x-BW/2;
+      const gh=S('rect',{x,y:yf,width:BW,height:FR*PX-d.v*PX,rx:6,fill:'none',stroke:C.accent,'stroke-width':2,'stroke-dasharray':'5 8',opacity:0},svg);
+      const ch=[0,1,2].map(()=>S('path',{d:'M-16,8 L0,-8 L16,8',fill:'none',stroke:C.accent,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0},svg));
+      const bar=S('rect',{x,y:Y0,width:BW,height:0,rx:6,fill:C.accent},svg);
+      const num=S('text',{x:d.x,y:Y0-12,'font-size':60,class:'serif','text-anchor':'middle',style:'fill:#0a0f1c',opacity:0},svg,'0');
+      const g=S('g',{},svg);pic(i,d.x,Y0+18,g);
+      S('text',{x:d.x,y:Y0+134,'font-size':35,class:'serif','text-anchor':'middle'},svg,d.n);
+      S('text',{x:d.x,y:Y0+166,'font-size':20,class:'mono','text-anchor':'middle',style:'fill:#c6cde0'},svg,d.m);
+      S('text',{x:d.x,y:Y0+192,'font-size':18,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,d.p);
+      return{d,gh,ch,bar,num}})}
+  function frame(t){const yf=Y0-FR*PX;fr.setAttribute('opacity',seg(t,2.6,3.2));
+    cols.forEach((c,i)=>{const p=out(seg(t,.5+i*.35,1.5+i*.35)),h=c.d.v*PX*p,top=Y0-h;
+      c.bar.setAttribute('y',top);c.bar.setAttribute('height',h);
+      c.num.textContent=Math.round(c.d.v*p);c.num.setAttribute('y',top+58);c.num.setAttribute('opacity',p>.35?1:0);
+      const a=seg(t,3.4+i*.2,4.1+i*.2);c.gh.setAttribute('opacity',.55*a);
+      const y1=Y0-c.d.v*PX,span=y1-yf;
+      c.ch.forEach((e,k)=>{const f=((t*.32)+k/3)%1;e.setAttribute('transform',`translate(${c.d.x},${y1-18-f*(span-36)})`);e.setAttribute('opacity',a*Math.sin(Math.PI*f)*.9)})})}
+  return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- outlook: Turing, c. 1951 ---------- */
+SC.turing=(()=>{
+  const svg=$('#sT'),sp=$$('#tq span');let stop,rb,pk,col;
+  const XA=1420,XB=1660,YR=500,SZ=116;
+  function build(){svg.innerHTML='';
+    rb=[robotImg(svg,'blue','neutral',XA,YR,SZ),robotImg(svg,'orange','neutral',XB,YR,SZ)];
+    col=[XA,XB].map((x,k)=>Array.from({length:8},(_,j)=>S('rect',{x:x+SZ/2-17,y:YR-34-j*25,width:34,height:17,rx:4,fill:k?'#ffa050':'#50a0ff',opacity:0},svg)));
+    pk=S('circle',{r:9,class:'pk',opacity:0},svg)}
+  function frame(t){sp.forEach((s,i)=>s.classList.toggle('in',t>.4+i*1.5));
+    const u=t-5.2,n=Math.floor(u/1.1),f=u/1.1-n;
+    if(u<0){pk.setAttribute('opacity',0);return}
+    const dir=n%2,x0=(dir?XB:XA)+SZ/2,x1=(dir?XA:XB)+SZ/2,e=ease(seg(f,.1,.8));
+    pk.setAttribute('cx',x0+(x1-x0)*e);pk.setAttribute('cy',YR+SZ/2-46*Math.sin(Math.PI*e));pk.setAttribute('opacity',f>.1&&f<.82?1:0);
+    col.forEach((c,k)=>{const got=Math.min(8,Math.floor((n+(k?1:0)+(f>.8?1:0))/2));c.forEach((r,j)=>r.setAttribute('opacity',j<got?.9:0));setMood(rb[k],got>=8?'happy':'neutral')})}
+  return{start(){build();sp.forEach(s=>s.classList.remove('in'));frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- outlook: science driven by AI, after Kitano (2021) ---------- */
+SC.kitano=(()=>{
+  const svg=$('#sK');let stop,P,R,bots,dl,nd;
+  const FX=1100,FY=590,FRX=760,FRY=390,HX=650,HY=480,HRX=255,HRY=150,BLUE='#4c9be0',RED='#e8574e',PINK='#e8968c',GRN='#7fd69a';
+  const BOX=[[1000,262,560,128],[1130,560,600,132]];
+  const inBox=(x,y)=>BOX.some(b=>x>b[0]-40&&x<b[0]+b[2]+40&&y>b[1]-40&&y<b[1]+b[3]+70)||(x<560&&(y<380||y>590));
+  function target(){for(let k=0;k<40;k++){const a=R()*6.283,r=Math.sqrt(R())*.86,x=FX+FRX*r*Math.cos(a),y=FY+FRY*r*Math.sin(a);if(!inBox(x,y))return[x,y]}return[FX,FY+200]}
+  function lab(x,y,a,b,col){const g=S('g',{opacity:0},svg);S('text',{x,y,'font-size':32,class:'serif',style:'fill:'+(col||C.ink)},g,a);S('text',{x,y:y+31,'font-size':21,style:'fill:'+C.mute},g,b);return g}
+  function lead(g,x1,y1,x2,y2,col){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':2.5,'marker-end':'url(#ahK'+col.slice(1)+')'},g)}
+  function build(){svg.innerHTML='';R=rng(23);nd=[];P={};
+    const d=S('defs',{},svg);const gr=S('radialGradient',{id:'kgf'},d);
+    S('stop',{offset:0,'stop-color':'#3fae5a','stop-opacity':.6},gr);S('stop',{offset:.55,'stop-color':'#3fae5a','stop-opacity':.3},gr);S('stop',{offset:1,'stop-color':'#3fae5a','stop-opacity':0},gr);
+    [BLUE,RED,PINK,GRN].forEach(c=>{const m=S('marker',{id:'ahK'+c.slice(1),viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},d);S('path',{d:'M0,1 L9,5 L0,9',fill:'none',stroke:c,'stroke-width':1.8},m)});
+    P.field=S('ellipse',{cx:FX,cy:FY,rx:FRX,ry:FRY,fill:'url(#kgf)',opacity:0},svg);
+    dl=S('g',{},svg);
+    P.hyb=S('ellipse',{cx:HX,cy:HY,rx:HRX,ry:HRY,fill:'rgba(76,155,224,.08)',stroke:BLUE,'stroke-width':3,'stroke-dasharray':'14 10',opacity:0},svg);
+    P.hum=S('ellipse',{cx:610,cy:478,rx:128,ry:82,fill:'rgba(240,170,160,.55)',stroke:PINK,'stroke-width':2.5,opacity:0},svg);
+    P.dot=S('circle',{cx:572,cy:462,r:15,fill:RED,opacity:0},svg);
+    const bl=S('g',{},svg);bots=[0,1,2,3,4].map(i=>{const a=i*1.26,x=HX+150*Math.cos(a),y=HY+80*Math.sin(a);return{e:robotImg(bl,RC[i%4],'neutral',x-19,y-19,38),x,y,tx:x,ty:y,v:70+R()*40,tm:R()*.6,pv:null}});
+    bots.forEach(b=>b.e.setAttribute('opacity',0));
+    P.l1=lab(110,318,'Discovered','current scientific knowledge');lead(P.l1,400,326,556,452,RED);
+    P.l2=lab(110,668,'Discoverable by people','hypotheses that extend current knowledge');lead(P.l2,330,632,520,540,PINK);
+    P.l3=S('g',{opacity:0},svg);S('text',{x:1000,y:246,'font-size':21,class:'caps',style:'fill:'+BLUE+';letter-spacing:.16em'},P.l3,'HUMANS USING AGENTS');
+    S('rect',{x:1000,y:262,width:560,height:128,rx:10,fill:'rgba(10,15,28,.88)',stroke:BLUE,'stroke-width':3},P.l3);
+    S('text',{x:1026,y:316,'font-size':32,class:'serif'},P.l3,'Discoverable by people with AI');S('text',{x:1026,y:352,'font-size':21,style:'fill:'+C.mute},P.l3,'a human-centred hybrid of people and AI systems');
+    lead(P.l3,996,340,908,444,BLUE);
+    P.l4=S('g',{opacity:0},svg);S('rect',{x:1130,y:560,width:600,height:132,rx:10,fill:'rgba(10,15,28,.88)',stroke:RED,'stroke-width':3},P.l4);
+    S('text',{x:1156,y:614,'font-size':30,class:'serif'},P.l4,'Knowledge people may not be able to discover');S('text',{x:1156,y:650,'font-size':21,style:'fill:'+C.mute},P.l4,'the region for AI-driven exploration');
+    S('text',{x:1130,y:728,'font-size':21,class:'caps',style:'fill:'+RED+';letter-spacing:.16em'},P.l4,'AGENTS USING HUMANS');
+    S('text',{x:1730,y:742,'font-size':50,class:'serif','text-anchor':'end',style:'fill:'+RED},P.l4,'Goal');
+    P.l5=lab(110,846,'The whole hypothesis space','infinite or undefinable, with no clear boundary',GRN);lead(P.l5,500,838,640,790,GRN)}
+  function frame(t,dt){
+    P.field.setAttribute('opacity',seg(t,.3,1.6));P.dot.setAttribute('opacity',seg(t,1.3,1.8));P.l1.setAttribute('opacity',seg(t,1.4,2));
+    const h=out(seg(t,2.3,3.1));P.hum.setAttribute('opacity',h);P.hum.setAttribute('rx',128*h);P.hum.setAttribute('ry',82*h);P.l2.setAttribute('opacity',seg(t,2.6,3.2));
+    const y=out(seg(t,3.6,4.5));P.hyb.setAttribute('opacity',y);P.hyb.setAttribute('rx',HRX*y);P.hyb.setAttribute('ry',HRY*y);P.l3.setAttribute('opacity',seg(t,4.1,4.8));
+    P.l5.setAttribute('opacity',seg(t,5.6,6.2));P.l4.setAttribute('opacity',seg(t,7.2,7.9));
+    const go=t>8;
+    bots.forEach((b,i)=>{b.e.setAttribute('opacity',seg(t,4.4+i*.15,5));
+      const dx=b.tx-b.x,dy=b.ty-b.y,dd=Math.hypot(dx,dy);
+      if(dd<6){if(go){[b.tx,b.ty]=target()}else{const a=R()*6.283,r=Math.sqrt(R())*.7;b.tx=HX+HRX*r*Math.cos(a);b.ty=HY+HRY*r*Math.sin(a)}}
+      else{const s=Math.min(dd,b.v*(go?1.5:.6)*dt);b.x+=dx/dd*s;b.y+=dy/dd*s}
+      b.e.setAttribute('x',b.x-19);b.e.setAttribute('y',b.y-19+Math.round(Math.sin(t*3+i)*2));
+      const outside=((b.x-HX)/HRX)**2+((b.y-HY)/HRY)**2>1.15;setMood(b.e,outside?'happy':'neutral');
+      b.tm-=dt;if(go&&outside&&b.tm<=0&&!inBox(b.x,b.y)){b.tm=.55+R()*.5;
+        const n={x:b.x+(R()-.5)*14,y:b.y+(R()-.5)*14};
+        if(b.pv&&Math.hypot(b.pv.x-n.x,b.pv.y-n.y)<260)n.l=S('line',{x1:b.pv.x,y1:b.pv.y,x2:n.x,y2:n.y,stroke:'rgba(214,255,226,.28)','stroke-width':1.2},dl);
+        n.c=S('circle',{cx:n.x,cy:n.y,r:4.5,fill:'#d6ffe2'},dl);b.pv=n;nd.push(n);
+        if(nd.length>170){const o=nd.shift();o.c.remove();o.l&&o.l.remove()}}})}
+  return{start(){build();frame(0,0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
+/* ---------- outlook: solving, formulating and choosing problems (Weizenbaum, 1976) ---------- */
+SC.choose=(()=>{
+  const svg=$('#sW');let stop,rows,D,X,rb,ring,qm,R,ord,quote;
+  const RW=[['Solving problems','done',COL.idea],['Formulating problems','done',COL.idea],['Choosing problems','not yet',COL.results]];
+  const T1=1.2,DT1=.42,N1=10,T2=6,DT2=.3,N2=12,T3=T2+N2*DT2+.6;
+  function place(n,arr){let k=0;while(arr.length<n&&k++<4000){const x=1070+R()*710,y=310+R()*520;if(arr.every(p=>Math.hypot(p.x-x,p.y-y)>78))arr.push({x,y})}return arr}
+  function build(){svg.innerHTML='';R=rng(5);
+    rows=RW.map(([a,b,c],i)=>{const y=372+i*128,g=S('g',{opacity:0},svg);
+      const tx=S('text',{x:110,y,'font-size':58,class:'serif'},g,a);const st=S('text',{x:940,y,'font-size':42,class:'serif','text-anchor':'end',style:'fill:'+c,opacity:0},g,b);
+      let w=a.length*25.5,ws=b.length*17;try{w=tx.getComputedTextLength()||w;ws=st.getComputedTextLength()||ws}catch(e){}
+      S('line',{x1:110+w+26,y1:y-8,x2:940-ws-26,y2:y-8,stroke:C.dim,'stroke-width':3,'stroke-dasharray':'1 13','stroke-linecap':'round'},g);return{g,st}});
+    quote=S('text',{x:110,y:790,'font-size':38,class:'serif',style:'fill:#c6cde0;font-style:italic',opacity:0},svg,'AI can decide, but it cannot choose.');
+    const all=place(30+N2,[]);D=all.slice(0,30);X=all.slice(30);
+    ord=[];let c=D[3];const left=new Set(D);for(let k=0;k<N1;k++){left.delete(c);ord.push(c);let b=null,bd=1e9;for(const p of left){const d=Math.hypot(p.x-c.x,p.y-c.y);if(d<bd){bd=d;b=p}}c=b}
+    D.forEach(p=>p.e=S('circle',{cx:p.x,cy:p.y,r:10,fill:'#3a4666'},svg));
+    X.forEach(p=>p.e=S('circle',{cx:p.x,cy:p.y,r:0,fill:'none',stroke:C.accent,'stroke-width':3},svg));
+    ring=S('circle',{r:24,fill:'none',stroke:C.ink,'stroke-width':3,'stroke-dasharray':'7 6',opacity:0},svg);
+    [[1070,COL.idea,1,'solved'],[1230,'#3a4666',1,'open'],[1370,C.accent,0,'formulated by AI']].forEach(([x,c,f,t])=>{S('circle',{cx:x,cy:884,r:9,fill:f?c:'none',stroke:f?'none':c,'stroke-width':3},svg);S('text',{x:x+22,y:891,'font-size':20,class:'mono',style:'fill:'+C.mute},svg,t)});
+    rb=robotImg(svg,'blue','neutral',ord[0].x-24,ord[0].y-58,48);rb.setAttribute('opacity',0);
+    qm=S('text',{x:0,y:0,'font-size':40,class:'serif','text-anchor':'middle',style:'fill:'+C.ink,opacity:0},svg,'?')}
+  function frame(t){
+    rows[0].g.setAttribute('opacity',seg(t,.4,1));rows[0].st.setAttribute('opacity',seg(t,T1+N1*DT1,T1+N1*DT1+.5));
+    rows[1].g.setAttribute('opacity',seg(t,T2-.5,T2));rows[1].st.setAttribute('opacity',seg(t,T2+N2*DT2,T2+N2*DT2+.5));
+    rows[2].g.setAttribute('opacity',seg(t,T3,T3+.5));rows[2].st.setAttribute('opacity',seg(t,T3+2.2,T3+2.8));quote.setAttribute('opacity',seg(t,T3+3.2,T3+4));
+    rb.setAttribute('opacity',seg(t,.8,1.2));
+    const path=ord.concat(X);let u,k;
+    if(t<T2){u=(t-T1)/DT1;k=clamp(Math.floor(u),0,N1-1)}else{u=N1+(t-T2)/DT2;k=clamp(Math.floor(u),N1,path.length-1)}
+    const A=path[Math.max(0,k-1)],B=path[k],f=t<T1?0:ease(clamp(u-k)*1.6),x=k?A.x+(B.x-A.x)*f:B.x,y=k?A.y+(B.y-A.y)*f:B.y;
+    rb.setAttribute('x',x-24);rb.setAttribute('y',y-58-(k?18*Math.sin(Math.PI*f):0));
+    ord.forEach((p,i)=>p.e.setAttribute('fill',t>T1+(i+.6)*DT1?COL.idea:'#3a4666'));
+    X.forEach((p,i)=>p.e.setAttribute('r',10*out(seg(t,T2+(i+.5)*DT2,T2+(i+1.3)*DT2))));
+    const cand=D.filter(p=>!ord.includes(p)).concat(X),v=t-T3-.6;
+    if(v>0){const j=Math.floor(v/.7)*7%cand.length,p=cand[j];ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);ring.setAttribute('opacity',clamp((v/.7%1)*5));ring.setAttribute('transform',`rotate(${t*40} ${p.x} ${p.y})`);
+      qm.setAttribute('x',x-40);qm.setAttribute('y',y-30);qm.setAttribute('opacity',.65+.35*Math.sin(t*4))}
+    else{ring.setAttribute('opacity',0);qm.setAttribute('opacity',0)}
+    setMood(rb,v>0?'neutral':t>T1?'happy':'neutral')}
+  return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
+})();
+
 /* ---------- navigation ---------- */
-const stage=$('#stage'),slides=$$('.slide'),dots=$('#dots');let cur=-1;
+const stage=$('#stage'),slides=$$('.slide'),dots=$('#dots');let cur=-1,vSeen=false;
 const scenes=slides.map(sl=>SC[sl.dataset.s]);
 slides.forEach(()=>dots.appendChild(document.createElement('i')));
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
-function show(i){i=clamp(i,0,slides.length-1);if(i===cur)return;if(cur>=0){scenes[cur].stop();slides[cur].classList.remove('active')}
+function show(i){i=clamp(i,0,slides.length-1);if(i===cur)return;vSeen=false;if(cur>=0){scenes[cur].stop();slides[cur].classList.remove('active')}
   cur=i;slides[i].classList.add('active');scenes[i].start();
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k<=i));
   $('#pageno').textContent=i?String(i+1).padStart(2,'0')+' / '+slides.length:'';
   history.replaceState(null,'','#'+(i+1))}
-/* the video is optional: the play button shows only when kg_fleet_parallel.mp4 sits next to this file */
+/* the video is optional: the play button shows only when kg_fleet_parallel.mp4 sits next to this file.
+   On the video slide the first "next" plays it; the following one moves on to the outlook slides. */
 const vid=$('#vid'),v=$('#v');let hasVideo=false;$('#play').style.display='none';
 v.addEventListener('loadedmetadata',()=>{hasVideo=true;$('#play').style.display=''});
 v.preload='metadata';v.src='kg_fleet_parallel.mp4';
-function openVideo(){if(!hasVideo)return;vid.classList.add('on');v.play().catch(()=>{})}
+function openVideo(){if(!hasVideo)return;vSeen=true;vid.classList.add('on');v.play().catch(()=>{})}
 function closeVideo(){v.pause();vid.classList.remove('on')}
-function next(){if(cur===slides.length-1)openVideo();else show(cur+1)}
+v.addEventListener('ended',()=>closeVideo());
+function next(){if(slides[cur].dataset.s==='video'&&hasVideo&&!vSeen)openVideo();else show(cur+1)}
 addEventListener('keydown',e=>{
   if(vid.classList.contains('on')){if(e.key==='Escape'||e.key==='ArrowLeft'){closeVideo();e.preventDefault()}else if(e.key===' '){v.paused?v.play():v.pause();e.preventDefault()}return}
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){next();e.preventDefault()}

@@ -1,6 +1,6 @@
 # Fleets of AI scientists
 
-Fifteen animated slides on agent harnesses, tracing, evals, benchmarks, the Denario AI scientist, fleets of agents and open models.
+Nineteen animated slides on agent harnesses, tracing, evals, benchmarks, the Denario AI scientist, fleets of agents and open models, with an outlook.
 
 Slides: https://borisbolliet.github.io/fleets-of-ai-scientists/
 
@@ -14,5 +14,10 @@ The deck is one self-contained file, `index.html`: no build step, no external as
 | `1`–`9`, `0` | slides 1 to 10 |
 | `f` | full screen |
 
-The last slide plays a video when a file named `kg_fleet_parallel.mp4` is placed next to `index.html`. The video is
-not part of this repository.
+Slide 15 plays a video when a file named `kg_fleet_parallel.mp4` is placed next to `index.html`: the first "next"
+plays it, the following one moves on to the outlook slides. The video is not part of this repository.
+
+Sources of the figures that are not our own: the weekly share of tokens on [OpenRouter](https://openrouter.ai/rankings)
+and its [State of AI 2026](https://openrouter.ai/state-of-ai/2026) report; the
+[Artificial Analysis](https://artificialanalysis.ai/) Intelligence Index v5, read on 9 December 2026. The outlook
+diagram is adapted from H. Kitano, npj Syst. Biol. Appl. 7, 29 (2021).
