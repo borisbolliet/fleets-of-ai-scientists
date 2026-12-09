@@ -4,7 +4,7 @@ Fifteen animated slides on agent harnesses, tracing, evals, benchmarks, the Dena
 
 Slides: https://borisbolliet.github.io/fleets-of-ai-scientists/
 
-The deck is one self-contained file, `index.html`: no build step, no external assets. The pixel robots are drawn from
+The deck is one self-contained file, `index.html`: no build step, no external assets. Titles are set in EB Garamond (SIL Open Font License 1.1), embedded in the file. The pixel robots are drawn from
 [CMBAgents/robots](https://github.com/CMBAgents/robots).
 
 | Key | Action |
