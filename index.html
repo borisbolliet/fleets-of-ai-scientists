@@ -104,11 +104,6 @@ svg .caps{font-family:var(--caps)}
 #play .b::after{content:"";margin-left:7px;border-left:26px solid var(--accent);border-top:16px solid transparent;border-bottom:16px solid transparent}
 #play span{font:400 24px var(--mono);color:var(--mute)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,201,93,.45)}70%{box-shadow:0 0 0 26px rgba(244,201,93,0)}100%{box-shadow:0 0 0 0 rgba(244,201,93,0)}}
-/* Turing quotation */
-#tq{position:absolute;left:110px;top:262px;width:1190px;font:400 36px/1.47 var(--serif);color:#c6cde0}
-#tq span{opacity:0;transition:opacity 1s ease}
-#tq span.in{opacity:1}
-#tq em{font-style:normal;color:var(--accent)}
 #vid{position:absolute;inset:0;background:#000;display:none;z-index:20}
 #vid.on{display:block}
 #vid video{width:100%;height:100%;object-fit:contain;background:#000}
@@ -256,14 +251,7 @@ svg .caps{font-family:var(--caps)}
   <section class="slide" data-s="devices">
     <div class="kicker">Outlook</div><h2>Superintelligence on personal devices</h2>
     <svg id="sV" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">Artificial Analysis Intelligence Index v5, read on 9 December 2026, for the best open model that each kind of hardware can hold; scores are for full-precision weights. <b>Open weights are what lets the capability move down.</b></div>
-  </section>
-
-  <section class="slide" data-s="turing">
-    <div class="kicker">Outlook</div><h2>Turing, 1951</h2>
-    <div id="tq"><span>Let us now assume, for the sake of argument, that these machines are a genuine possibility, and look at the consequences of constructing them. […] </span><span>There would be great opposition from the intellectuals who were afraid of being put out of a job. It is probable though that the intellectuals would be mistaken about this. </span><span>There would be <em>plenty to do, trying to understand what the machines were trying to say</em>, i.e. in trying to keep one’s intelligence up to the standard set by the machines, for it seems probable that once the machine thinking method had started, it would not take long to <em>outstrip our feeble powers</em>. </span><span>There would be no question of the machines dying, and they would be able to <em>converse with each other to sharpen their wits</em>. </span><span>At some stage therefore we should have to expect the machines to take control, in the way that is mentioned in Samuel Butler’s ‘Erewhon’.</span></div>
-    <svg id="sT" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">A. M. Turing, “Intelligent Machinery, A Heretical Theory”, lecture, about 1951.</div>
+    <div class="caption">Scores: Artificial Analysis Intelligence Index v5, full-precision weights, read on 9 December 2026. Memory and price: ballpark for weights quantised to 2–4 bits, hardware at December 2026 prices. <b>Open weights are what lets the capability move down.</b></div>
   </section>
 
   <section class="slide" data-s="kitano">
@@ -821,9 +809,9 @@ SC.serve=(()=>{
 /* ---------- outlook: the best open model by the hardware it needs ---------- */
 SC.devices=(()=>{
   const svg=$('#sV');let stop,cols,fr;
-  const T=[{x:330,n:'Data centre',m:'Kimi K3.1 Pro',p:'2.8T parameters · 104B active',v:47},{x:760,n:'Workstation',m:'DeepSeek V4.1 Flash',p:'552B parameters · 16B active',v:32},
-    {x:1190,n:'Laptop',m:'Qwen4 35B',p:'35B parameters · 3B active',v:25},{x:1620,n:'Phone',m:'Nanbeige4.3-3B',p:'3B parameters',v:15}];
-  const Y0=690,PX=5.4,BW=150,FR=58,GREY='#8792ad',PS={fill:C.panel,stroke:'#909ab3','stroke-width':2.5};
+  const T=[{x:330,n:'Data centre',m:'Kimi K3.1 Pro',p:'2.8T parameters · 104B active',v:47,b:'≈ 2 TB GPU memory · ≈ US$500,000',h:'one server with eight GPUs'},{x:760,n:'Workstation',m:'DeepSeek V4.1 Flash',p:'552B parameters · 16B active',v:32,b:'≈ 200 GB GPU memory · ≈ US$30,000',h:'two GPUs of 96 GB'},
+    {x:1190,n:'Laptop',m:'Qwen4 35B',p:'35B parameters · 3B active',v:25,b:'≈ 32 GB memory · ≈ US$3,000',h:'a laptop with 48 GB'},{x:1620,n:'Phone',m:'Nanbeige4.3-3B',p:'3B parameters',v:15,b:'≈ 4 GB memory · ≈ US$1,000',h:'a phone with 12 GB'}];
+  const Y0=652,PX=5.1,BW=150,FR=58,GREY='#8792ad',PS={fill:C.panel,stroke:'#909ab3','stroke-width':2.5};
   function pic(i,cx,y,g){
     if(i===0){[-62,-19,24].forEach((dx,k)=>{S('rect',{x:cx+dx,y,width:38,height:72,rx:4,...PS},g);[14,28,42,56].forEach(dy=>S('line',{x1:cx+dx+8,y1:y+dy,x2:cx+dx+30,y2:y+dy,stroke:k===1?C.accent:'#5a6580','stroke-width':3,'stroke-linecap':'round'},g))})}
     else if(i===1){S('rect',{x:cx-66,y,width:36,height:72,rx:4,...PS},g);S('circle',{cx:cx-48,cy:y+14,r:4,fill:C.accent},g);
@@ -831,7 +819,7 @@ SC.devices=(()=>{
     else if(i===2){S('rect',{x:cx-46,y:y+4,width:92,height:58,rx:5,...PS},g);S('line',{x1:cx-64,y1:y+68,x2:cx+64,y2:y+68,stroke:'#909ab3','stroke-width':5,'stroke-linecap':'round'},g);robotImg(g,'green','happy',cx-16,y+17,32)}
     else{S('rect',{x:cx-22,y,width:44,height:72,rx:8,...PS},g);robotImg(g,'red','happy',cx-14,y+20,28)}}
   function build(){svg.innerHTML='';
-    S('text',{x:110,y:290,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,'INTELLIGENCE INDEX OF THE BEST OPEN MODEL, BY HARDWARE');
+    S('text',{x:110,y:272,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,'INTELLIGENCE INDEX OF THE BEST OPEN MODEL, BY HARDWARE');
     S('line',{x1:110,y1:Y0,x2:1810,y2:Y0,stroke:C.line,'stroke-width':2},svg);
     fr=S('g',{opacity:0},svg);const yf=Y0-FR*PX;
     S('line',{x1:110,y1:yf,x2:1810,y2:yf,stroke:GREY,'stroke-width':2,'stroke-dasharray':'10 9'},fr);
@@ -845,6 +833,8 @@ SC.devices=(()=>{
       S('text',{x:d.x,y:Y0+134,'font-size':35,class:'serif','text-anchor':'middle'},svg,d.n);
       S('text',{x:d.x,y:Y0+166,'font-size':20,class:'mono','text-anchor':'middle',style:'fill:#c6cde0'},svg,d.m);
       S('text',{x:d.x,y:Y0+192,'font-size':18,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,d.p);
+      S('text',{x:d.x,y:Y0+234,'font-size':22,'text-anchor':'middle',style:'fill:'+C.accent},svg,d.b);
+      S('text',{x:d.x,y:Y0+261,'font-size':18,class:'mono','text-anchor':'middle',style:'fill:'+C.mute},svg,d.h);
       return{d,gh,ch,bar,num}})}
   function frame(t){const yf=Y0-FR*PX;fr.setAttribute('opacity',seg(t,2.6,3.2));
     cols.forEach((c,i)=>{const p=out(seg(t,.5+i*.35,1.5+i*.35)),h=c.d.v*PX*p,top=Y0-h;
@@ -854,23 +844,6 @@ SC.devices=(()=>{
       const y1=Y0-c.d.v*PX,span=y1-yf;
       c.ch.forEach((e,k)=>{const f=((t*.32)+k/3)%1;e.setAttribute('transform',`translate(${c.d.x},${y1-18-f*(span-36)})`);e.setAttribute('opacity',a*Math.sin(Math.PI*f)*.9)})})}
   return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
-})();
-
-/* ---------- outlook: Turing, c. 1951 ---------- */
-SC.turing=(()=>{
-  const svg=$('#sT'),sp=$$('#tq span');let stop,rb,pk,col;
-  const XA=1420,XB=1660,YR=500,SZ=116;
-  function build(){svg.innerHTML='';
-    rb=[robotImg(svg,'blue','neutral',XA,YR,SZ),robotImg(svg,'orange','neutral',XB,YR,SZ)];
-    col=[XA,XB].map((x,k)=>Array.from({length:8},(_,j)=>S('rect',{x:x+SZ/2-17,y:YR-34-j*25,width:34,height:17,rx:4,fill:k?'#ffa050':'#50a0ff',opacity:0},svg)));
-    pk=S('circle',{r:9,class:'pk',opacity:0},svg)}
-  function frame(t){sp.forEach((s,i)=>s.classList.toggle('in',t>.4+i*1.5));
-    const u=t-5.2,n=Math.floor(u/1.1),f=u/1.1-n;
-    if(u<0){pk.setAttribute('opacity',0);return}
-    const dir=n%2,x0=(dir?XB:XA)+SZ/2,x1=(dir?XA:XB)+SZ/2,e=ease(seg(f,.1,.8));
-    pk.setAttribute('cx',x0+(x1-x0)*e);pk.setAttribute('cy',YR+SZ/2-46*Math.sin(Math.PI*e));pk.setAttribute('opacity',f>.1&&f<.82?1:0);
-    col.forEach((c,k)=>{const got=Math.min(8,Math.floor((n+(k?1:0)+(f>.8?1:0))/2));c.forEach((r,j)=>r.setAttribute('opacity',j<got?.9:0));setMood(rb[k],got>=8?'happy':'neutral')})}
-  return{start(){build();sp.forEach(s=>s.classList.remove('in'));frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
 
 /* ---------- outlook: science driven by AI, after Kitano (2021) ---------- */
