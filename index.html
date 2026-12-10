@@ -260,7 +260,7 @@ svg .caps{font-family:var(--caps)}
   </section>
 
   <section class="slide" data-s="choose">
-    <div class="kicker">Outlook</div><h2>Choice of problems</h2>
+    <div class="kicker">Outlook</div><h2>The Problem of Problem Choice</h2>
     <svg id="sW" viewBox="0 0 1920 1080"></svg>
     <div class="caption">J. Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation (1976).</div>
   </section>
@@ -555,16 +555,14 @@ SC.video=(()=>{
 
 /* ---------- overview: model, agent, workflow, fleet ---------- */
 SC.levels=(()=>{
-  const svg=$('#sL');let stop,P,E;const XS=[110,545,980,1415],PW=395,Y=276,PH=490;
-  const cols=[['Model',['text in, text out'],'a prompt'],['Agent',['a model that calls tools','in a loop'],'a harness'],
-    ['Workflow',['several agents under control flow,','each with a role and a model'],'tracing and evals'],['Fleet',['many workflows in parallel,','one shared memory'],'benchmarks, open models']];
+  const svg=$('#sL');let stop,P,E;const XS=[110,545,980,1415],PW=395,Y=300,PH=440;
+  const cols=[['Model',['text in, text out']],['Agent',['a model that calls tools','in a loop']],
+    ['Workflow',['several agents under control flow,','each with a role and a model']],['Fleet',['many workflows in parallel,','one shared memory']]];
   function build(){svg.innerHTML='';P=[];E={};
     cols.forEach((c,i)=>{const x=XS[i],gp=S('g',{opacity:0},svg);
       S('rect',{x,y:Y,width:PW,height:PH,rx:20,fill:C.panel,stroke:C.line,'stroke-width':2},gp);
       S('text',{x:x+32,y:Y+338,'font-size':46,class:'serif'},gp,c[0]);
       c[1].forEach((l,k)=>S('text',{x:x+32,y:Y+378+k*29,'font-size':22,style:'fill:'+C.mute},gp,l));
-      S('text',{x:x+32,y:Y+452,'font-size':18,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},gp,'NEEDS');
-      S('text',{x:x+112,y:Y+454,'font-size':21,style:'fill:'+C.accent},gp,c[2]);
       if(i<3)S('path',{d:`M${x+PW+13},${Y+PH/2-12} l12,12 l-12,12`,fill:'none',stroke:C.dim,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},gp);
       P.push({g:gp,cx:x+PW/2,cy:Y+150})});
     let p=P[0];E.in=S('rect',{y:p.cy-6,width:64,height:12,rx:6,fill:'#6a779b'},p.g);E.out=S('rect',{y:p.cy-6,width:64,height:12,rx:6,fill:C.accent},p.g);
