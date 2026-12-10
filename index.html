@@ -139,7 +139,7 @@ svg .caps{font-family:var(--caps)}
   <section class="slide" data-s="harness">
     <div class="kicker">Agents</div><h2>Harness</h2>
     <svg id="sH" viewBox="0 0 1920 1080"></svg>
-    <div class="caption">Harness: the software around the model. Claude Code, Codex and OpenCode are harnesses for software; <b>CMBAgent is ours for research.</b></div>
+    <div class="caption">Harness: the software around the models. One harness calls several models, one for each role. Claude Code, Codex and OpenCode are harnesses for software; <b>CMBAgent is ours for research.</b></div>
   </section>
 
   <!-- 3 -->
@@ -569,7 +569,7 @@ SC.video=(()=>{
 SC.levels=(()=>{
   const svg=$('#sL');let stop,P,E;const XS=[110,545,980,1415],PW=395,Y=276,PH=490;
   const cols=[['Model',['text in, text out'],'a prompt'],['Agent',['a model that calls tools','in a loop'],'a harness'],
-    ['Workflow',['several agents with roles','and control flow'],'tracing and evals'],['Fleet',['many workflows in parallel,','one shared memory'],'benchmarks, open models']];
+    ['Workflow',['several agents under control flow,','each with a role and a model'],'tracing and evals'],['Fleet',['many workflows in parallel,','one shared memory'],'benchmarks, open models']];
   function build(){svg.innerHTML='';P=[];E={};
     cols.forEach((c,i)=>{const x=XS[i],gp=S('g',{opacity:0},svg);
       S('rect',{x,y:Y,width:PW,height:PH,rx:20,fill:C.panel,stroke:C.line,'stroke-width':2},gp);
@@ -605,25 +605,29 @@ SC.levels=(()=>{
 
 /* ---------- harness ---------- */
 SC.harness=(()=>{
-  const svg=$('#sH');let stop,ch,pk;const cx=530,cy=585,rad=226,T1=2.9,PER=1.9;
-  const items=[['Instructions','system prompt, role, output format'],['Tools','code execution, files, search, APIs'],
+  const svg=$('#sH');let stop,ch,pk,mr;const cx=530,cy=585,rad=250,R0=110,T1=3.1,PER=1.9,N=8;
+  const items=[['Routing','the model for each role; closed or open, with a fallback'],['Instructions','system prompt, role, output format'],['Tools','code execution, files, search, APIs'],
     ['Context','what each call sees; compaction of long histories'],['Sandbox','where code runs and what it may touch'],
     ['Budgets','limits on steps, retries, time and tokens'],['Review','checks before an answer is accepted'],['Tracing','a record of every call and every result']];
-  function build(){svg.innerHTML='';ch=[];
+  const MP=[[-29,-40],[29,-40],[-29,14],[29,14]];
+  function build(){svg.innerHTML='';ch=[];mr=[];
     S('circle',{cx,cy,r:rad,fill:'none',stroke:'#2e3b5c','stroke-width':2.5,'stroke-dasharray':'7 9'},svg);
-    items.forEach((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/7,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);
-      ch.push({a,x,y,sp:S('line',{x1:cx+96*Math.cos(a),y1:cy+96*Math.sin(a),x2:x,y2:y,stroke:'#2e3b5c','stroke-width':2.5},svg)})});
+    items.forEach((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/N,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);
+      ch.push({a,x,y,sp:S('line',{x1:cx+R0*Math.cos(a),y1:cy+R0*Math.sin(a),x2:x,y2:y,stroke:'#2e3b5c','stroke-width':2.5},svg)})});
     pk=S('circle',{r:10,class:'pk',opacity:0},svg);
-    S('circle',{cx,cy,r:96,fill:C.panel,stroke:C.line,'stroke-width':2},svg);
-    robotImg(svg,'blue','neutral',cx-44,cy-66,88);S('text',{x:cx,y:cy+58,'font-size':25,'text-anchor':'middle',class:'serif'},svg,'Model');
+    S('circle',{cx,cy,r:R0,fill:C.panel,stroke:C.line,'stroke-width':2},svg);
+    MP.forEach((m,i)=>{const x=cx+m[0],y=cy+m[1];
+      mr.push({ring:S('rect',{x:x-27,y:y-27,width:54,height:54,rx:13,fill:'none',stroke:C.accent,'stroke-width':2.5,opacity:0},svg),img:robotImg(svg,RC[i],'neutral',x-22,y-22,44)})});
+    S('text',{x:cx,y:cy+76,'font-size':25,'text-anchor':'middle',class:'serif'},svg,'Models');
     items.forEach((it,k)=>{const c=ch[k];c.g=S('g',{opacity:0},svg);S('rect',{x:c.x-92,y:c.y-28,width:184,height:56,rx:16,class:'box'},c.g);
       S('text',{x:c.x,y:c.y+9,'font-size':25,'text-anchor':'middle',class:'serif'},c.g,it[0]);
-      const y=326+k*77;c.row=S('g',{opacity:0},svg);c.bar=S('rect',{x:930,y:y-27,width:5,height:36,rx:2.5,fill:C.accent,opacity:0},c.row);
+      const y=318+k*71;c.row=S('g',{opacity:0},svg);c.bar=S('rect',{x:930,y:y-27,width:5,height:36,rx:2.5,fill:C.accent,opacity:0},c.row);
       c.nm=S('text',{x:954,y,'font-size':34,class:'serif'},c.row,it[0]);S('text',{x:1190,y:y-2,'font-size':22,style:'fill:'+C.mute},c.row,it[1])})}
   function frame(t){ch.forEach((c,k)=>{const o=seg(t,.3+k*.28,.7+k*.28);c.g.setAttribute('opacity',o);c.row.setAttribute('opacity',o)});
-    const on=t>=T1,k=on?Math.floor((t-T1)/PER)%7:-1,u=on?((t-T1)%PER)/PER:0;
+    const on=t>=T1,n=on?Math.floor((t-T1)/PER):-1,k=on?n%N:-1,m=on?n%4:-1,u=on?((t-T1)%PER)/PER:0;
     ch.forEach((c,i)=>{const h=i===k;c.g.classList.toggle('hot',h);c.sp.setAttribute('stroke',h?C.accent:'#2e3b5c');c.bar.setAttribute('opacity',h?1:0);c.nm.style.fill=h?C.accent:C.ink});
-    if(on){const c=ch[k],f=u<.5?ease(u*2):1-ease(u*2-1),r=rad-44+(106-rad+44)*f;pk.setAttribute('cx',cx+r*Math.cos(c.a));pk.setAttribute('cy',cy+r*Math.sin(c.a));pk.setAttribute('opacity',1)}
+    mr.forEach((r,i)=>{r.ring.setAttribute('opacity',i===m?1:0);setMood(r.img,i===m&&u>.36&&u<.64?'happy':'neutral')});
+    if(on){const c=ch[k],f=u<.5?ease(u*2):1-ease(u*2-1),r=rad-44+(R0+10-rad+44)*f;pk.setAttribute('cx',cx+r*Math.cos(c.a));pk.setAttribute('cy',cy+r*Math.sin(c.a));pk.setAttribute('opacity',1)}
     else pk.setAttribute('opacity',0)}
   return{start(){build();frame(0);stop=raf(frame)},stop(){stop&&stop()}};
 })();
@@ -778,7 +782,7 @@ SC.open=(()=>{
 /* ---------- serving an open model: our own measurements, November 2026 ---------- */
 SC.serve=(()=>{
   const svg=$('#sS');let stop,bx,pk,ln,sum;
-  const ST=[['Weights','a download of 100–200 GB','after quantisation'],['GPUs','one or two GPUs of 96 GB','about 20 min to load the weights'],['Inference server','llama.cpp or vLLM','slots, batching, chat template'],['Endpoint','the same API as a closed model','the harness changes one URL']];
+  const ST=[['Weights','a download of 100–200 GB','after quantisation'],['GPUs','one or two GPUs of 96 GB','about 20 min to load the weights'],['Inference server','llama.cpp or vLLM','slots, batching, chat template'],['Endpoint','the same API as a closed model','a new model for the harness']];
   const CK=[['Context per slot','the window of the server ÷ its parallel slots'],['Tool calls','the format comes from the chat template of the model'],['Thinking budget','a cap on reasoning tokens for each request'],['Weights in memory','13–25 tokens/s from network storage, 90–99 from memory']];
   const W=330,H=92,Y=286,X=i=>110+i*456.67,LX=330,LE=890,V=250,LY=i=>619+i*58;
   function head(x,x2,t){S('text',{x,y:540,'font-size':21,class:'caps',style:'fill:'+C.dim+';letter-spacing:.16em'},svg,t);S('line',{x1:x,y1:554,x2,y2:554,stroke:'#18223a','stroke-width':1.5},svg)}
